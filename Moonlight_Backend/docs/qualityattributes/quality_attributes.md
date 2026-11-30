@@ -12,7 +12,6 @@
 |---|---|
 | **SLI** (Service Level Indicator) | Métrica medida: o que realmente acontece |
 | **SLO** (Service Level Objective) | Meta sobre o SLI: o que se compromete a garantir |
-| **SLA** | Acordo formal (externo); não definido nesta fase do projeto |
 
 ---
 
@@ -25,7 +24,6 @@
 | Latência p95 — cache HIT | Tempo de resposta em endpoints de catálogo com Redis HIT | ≤ 20 ms em 95 % das requisições |
 | Latência p95 — cache MISS | Tempo de resposta em endpoints de catálogo com Redis MISS | ≤ 200 ms em 95 % das requisições |
 | Taxa de erro HTTP 5xx | Respostas 5xx / total de requisições | ≤ 1 % em janela de 5 min |
-| Disponibilidade | Uptime mensurado por health check `/health` | ≥ 99,5 % mensal |
 
 #### Order Service
 
@@ -208,5 +206,3 @@ hit_ratio = keyspace_hits / (keyspace_hits + keyspace_misses) * 100
 | Métricas Redis | `redis_exporter` → Prometheus |
 | Health check externo | Uptime Kuma |
 | Rastreamento distribuído (futuro) | OpenTelemetry + Jaeger |
-
-> Para o escopo atual (desenvolvimento + apresentação), `console.log` estruturado + Redis `INFO` manual + `/health` endpoints cobre os requisitos do rubric.
